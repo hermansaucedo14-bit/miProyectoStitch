@@ -1,0 +1,152 @@
+:root {
+  --surface: #121414;
+  --surface-container: #1e2020;
+  --surface-container-high: #282a2b;
+  --surface-container-highest: #333535;
+  --on-surface: #e2e2e2;
+  --on-surface-variant: #d0c5af;
+  --outline: #99907c;
+  --outline-variant: #4d4635;
+  --primary: #f2ca50;
+  --primary-container: #d4af37;
+  --on-primary: #3c2f00;
+  --background: #121414;
+  --error: #ffb4ab;
+
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --radius-sm: 0.125rem;
+  --radius: 0.25rem;
+  --radius-lg: 0.5rem;
+
+  --space-base: 8px;
+  --container-margin: 24px;
+  --gutter: 16px;
+  --section-padding-desktop: 80px;
+  --section-padding-mobile: 40px;
+
+  --header-height: 72px;
+  --max-width: 1200px;
+  --transition-premium: 0.5s ease-in-out;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--on-surface);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--container-margin);
+}
+
+.section {
+  padding-block: var(--section-padding-mobile);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--section-padding-desktop);
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: var(--radius);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-premium),
+    color var(--transition-premium),
+    border-color var(--transition-premium),
+    transform 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--primary-container);
+  color: var(--on-primary);
+  border-color: var(--primary-container);
+}
+
+.btn--primary:hover {
+  background: var(--primary);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--primary-container);
+  border-color: var(--primary-container);
+}
+
+.btn--ghost:hover {
+  background: rgba(212, 175, 55, 0.12);
+  color: var(--primary);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--primary-container);
+  text-align: center;
+}
+
+.section-subtitle {
+  margin-top: 0.75rem;
+  text-align: center;
+  color: var(--on-surface-variant);
+  font-size: 1rem;
+  max-width: 36rem;
+  margin-inline: auto;
+}
